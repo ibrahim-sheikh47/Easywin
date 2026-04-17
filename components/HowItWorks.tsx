@@ -1,25 +1,39 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 const steps = [
   {
-    number: '01',
-    icon: '📥',
-    title: 'Download App',
-    description: 'Get the Easywin app from App Store or Google Play in seconds',
+    step: "01",
+    icon: "🎁",
+    title: "Join & Earn Free Points",
+    description:
+      "Sign up and instantly receive 200 free points — no purchase needed. Start your journey to winning right away.",
+    highlight: "200 Free Points",
   },
   {
-    number: '02',
-    icon: '🎫',
-    title: 'Buy Tickets',
-    description: 'Choose your lucky numbers and purchase draw tickets easily',
+    step: "02",
+    icon: "👥",
+    title: "Refer Friends",
+    description:
+      "Invite your friends and family to Easywin. Earn 100 bonus points for every successful referral. More friends = more chances to win.",
+    highlight: "100 Points / Referral",
   },
   {
-    number: '03',
-    icon: '🎉',
-    title: 'Wait for Draw',
-    description: 'Watch live draws daily and see if you are the lucky winner',
+    step: "03",
+    icon: "🎟️",
+    title: "Enter Lucky Draws",
+    description:
+      "Purchase 1,000 points for only ₨20 and enter exciting daily lucky draws. Low entry, high rewards — it's that simple.",
+    highlight: "1,000 Points = ₨20",
+  },
+  {
+    step: "04",
+    icon: "🏆",
+    title: "Win Big Prizes",
+    description:
+      "Use your points for a chance to win iPhones, Samsung phones, electric scooters, home appliances, and cash prizes — every single day.",
+    highlight: "Daily Winners",
   },
 ];
 
@@ -28,21 +42,18 @@ export default function HowItWorks() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
+      transition: { staggerChildren: 0.15, delayChildren: 0.2 },
     },
   };
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
+  const stepVariants = {
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6 },
+      transition: { duration: 0.6, ease: "easeOut" },
     },
-    hover: { y: -10, transition: { duration: 0.3 } },
+    hover: { y: -6, transition: { duration: 0.3 } },
   };
 
   return (
@@ -51,9 +62,13 @@ export default function HowItWorks() {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="relative py-24 px-6 md:px-14 bg-white"
+      className="relative py-24 px-6 md:px-14 bg-gray-50 overflow-hidden"
     >
+      {/* Background decoration */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#55b353] to-transparent opacity-30" />
+
       <div className="max-w-6xl mx-auto">
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -67,78 +82,59 @@ export default function HowItWorks() {
             viewport={{ once: true }}
             className="inline-block px-4 py-2 bg-green-100 text-green-600 rounded-full text-sm font-bold mb-4"
           >
-            SIMPLE PROCESS
+            HOW IT WORKS
           </motion.span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            How It <span className="text-green-500">Works</span>
+            Start Winning in{" "}
+            <span className="text-[#55b353]">4 Easy Steps</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Join the millions enjoying the easiest way to play lucky draws
+            Join for free, earn points, and enter daily draws for a chance to
+            win amazing prizes
           </p>
         </motion.div>
 
+        {/* Steps Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid md:grid-cols-3 gap-8 mb-12"
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16"
         >
           {steps.map((step, index) => (
             <motion.div
               key={index}
-              variants={cardVariants}
+              variants={stepVariants}
               whileHover="hover"
-              className="relative group"
+              className="relative bg-white rounded-2xl p-6 border border-gray-100 shadow-md hover:shadow-xl transition-shadow"
             >
-              <div className="bg-gradient-to-br from-green-50 to-white border-2 border-green-200 rounded-2xl p-8 h-full shadow-lg hover:shadow-xl transition-shadow">
-                {/* Step number background */}
-                <div className="absolute top-4 right-6 text-6xl font-bold text-green-100 opacity-50">
-                  {step.number}
-                </div>
+              {/* Connector line (hidden on last) */}
+              {index < steps.length - 1 && (
+                <div className="hidden lg:block absolute top-10 -right-3 w-6 h-0.5 bg-green-200 z-10" />
+              )}
 
-                {/* Icon */}
-                <div className="text-5xl mb-6 relative z-10">{step.icon}</div>
-
-                {/* Content */}
-                <h3 className="text-2xl font-bold text-gray-900 mb-3 relative z-10">
-                  {step.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed relative z-10">
-                  {step.description}
-                </p>
-
-                {/* Connector arrow */}
-                {index < steps.length - 1 && (
-                  <motion.div
-                    animate={{ x: [0, 10, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="hidden md:flex absolute -right-12 top-1/2 transform -translate-y-1/2 text-3xl text-green-400"
-                  >
-                    →
-                  </motion.div>
-                )}
+              {/* Step number badge */}
+              <div className="absolute -top-3 -left-3 w-8 h-8 bg-[#55b353] text-white text-xs font-bold rounded-full flex items-center justify-center shadow-lg">
+                {step.step}
               </div>
+
+              {/* Icon */}
+              <div className="text-4xl mb-4 mt-2">{step.icon}</div>
+
+              {/* Highlight pill */}
+              <div className="inline-block px-3 py-1 bg-green-50 text-[#55b353] text-xs font-bold rounded-full mb-3 border border-green-200">
+                {step.highlight}
+              </div>
+
+              <h3 className="text-lg font-bold text-gray-900 mb-2">
+                {step.title}
+              </h3>
+              <p className="text-gray-600 text-sm leading-relaxed">
+                {step.description}
+              </p>
             </motion.div>
           ))}
-        </motion.div>
-
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-center"
-        >
-          <p className="text-gray-600 mb-6">Ready to start winning?</p>
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition-colors shadow-lg"
-          >
-            Download Easywin Now
-          </motion.button>
         </motion.div>
       </div>
     </motion.section>

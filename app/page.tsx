@@ -4,6 +4,8 @@ import HowItWorks from '@/components/HowItWorks';
 import Features from '@/components/Features';
 import Testimonials from '@/components/Testimonials';
 import Footer from '@/components/Footer';
+import MobileScreens from '@/components/MobileScreens';
+import AboutUs from '@/components/AboutUs';
 
 export const metadata = {
   title: 'Easywin - Pakistan\'s #1 Lucky Draw App',
@@ -15,6 +17,8 @@ export default function Home() {
     <main className="bg-white">
       <Navbar />
       <Hero />
+      <AboutUs/>
+      <MobileScreens />
       <HowItWorks />
       <Features />
       <Testimonials />

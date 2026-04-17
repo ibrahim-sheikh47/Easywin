@@ -1,37 +1,43 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 const features = [
   {
-    icon: '🛡️',
-    title: 'Secure & Safe',
-    description: 'Your money and data are protected with industry-leading encryption',
+    icon: "🛡️",
+    title: "Secure & Scam-Free",
+    description:
+      "Your money and data are fully protected. Every draw is verified and publicly announced — zero hidden tricks.",
   },
   {
-    icon: '⚡',
-    title: 'Lightning Fast',
-    description: 'Buy tickets and check results instantly in seconds',
+    icon: "💸",
+    title: "Only ₨20 to Enter",
+    description:
+      "The lowest barrier to win big. Buy 1,000 points for just ₨20 and enter high-value daily draws instantly.",
   },
   {
-    icon: '💰',
-    title: 'Real Payouts',
-    description: 'Winners receive genuine prizes directly to their accounts',
+    icon: "💰",
+    title: "Real, Guaranteed Prizes",
+    description:
+      "Winners receive genuine prizes — iPhones, Samsung phones, scooties, appliances — delivered directly.",
   },
   {
-    icon: '📱',
-    title: 'Easy to Use',
-    description: 'Intuitive interface designed for everyone',
+    icon: "📱",
+    title: "Super Easy to Use",
+    description:
+      "Designed for everyone, even non-tech users. Download, register, and start winning in under 2 minutes.",
   },
   {
-    icon: '🎯',
-    title: 'Daily Draws',
-    description: 'Multiple chances to win every single day',
+    icon: "🎯",
+    title: "New Draws Every Day",
+    description:
+      "Fresh lucky draws launch daily. Miss today? Tomorrow is a brand new chance with brand new prizes.",
   },
   {
-    icon: '🌟',
-    title: '24/7 Support',
-    description: 'Our customer service team is always ready to help',
+    icon: "🌟",
+    title: "24/7 Support",
+    description:
+      "Our dedicated support team is always available to help you with any questions or issues, any time of day.",
   },
 ];
 
@@ -40,10 +46,7 @@ export default function Features() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
     },
   };
 
@@ -63,7 +66,7 @@ export default function Features() {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
-      className="relative py-24 px-6 md:px-14 bg-gray-50"
+      className="relative px-6 md:px-14 bg-gray-50"
     >
       <div className="max-w-6xl mx-auto">
         <motion.div
@@ -82,10 +85,11 @@ export default function Features() {
             FEATURES
           </motion.span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Why Choose <span className="text-green-500">Easywin</span>
+            Why Choose <span className="text-[#55b353]">Easywin</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Experience the safest and most transparent lucky draw platform
+            The safest, most affordable, and most exciting lucky draw platform
+            in Pakistan
           </p>
         </motion.div>
 

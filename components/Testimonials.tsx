@@ -1,31 +1,32 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 const testimonials = [
   {
-    name: 'Ahmed Hassan',
-    prize: '₨500,000',
-    message: 'I won big through Easywin! The app is so easy to use and withdrawal was instant. Highly recommended!',
-    avatar: '👨‍💼',
+    name: "Ahmed Hassan",
+    prize: "Iphone 17 Pro",
+    message:
+      "I won big with this! The app is so easy to use and withdrawal was instant. Highly recommended!",
   },
   {
-    name: 'Fatima Khan',
-    prize: '₨250,000',
-    message: 'Never expected to win but here I am! Easywin is transparent and trustworthy. Great experience!',
-    avatar: '👩‍💼',
+    name: "Fatima Khan",
+    prize: "Bike",
+    message:
+      "Never expected to win but here I am! Easywin is transparent and trustworthy. Great experience!",
   },
   {
-    name: 'Ali Raza',
-    prize: '₨100,000',
-    message: 'Love the daily draws and amazing odds. Won multiple times already. This is the real deal!',
-    avatar: '👨‍🎓',
+    name: "Ali Raza",
+    prize: "Iphone 16",
+    message:
+      "Love the daily draws and amazing odds. Won multiple times already. This is the real deal!",
   },
+
   {
-    name: 'Hira Ahmed',
-    prize: '₨150,000',
-    message: 'Super fast withdrawals and amazing customer support. Best lucky draw app in Pakistan!',
-    avatar: '👩‍🎓',
+    name: "Hira Ahmed",
+    prize: "Laptop",
+    message:
+      "Super fast withdrawals and amazing customer support. Best lucky draw app in Pakistan!",
   },
 ];
 
@@ -76,7 +77,7 @@ export default function Testimonials() {
             TESTIMONIALS
           </motion.span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Stories From Our <span className="text-green-500">Winners</span>
+            Stories From Our <span className="text-[#55b353]">Winners</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Real stories from real people who won amazing prizes
@@ -122,8 +123,12 @@ export default function Testimonials() {
                 <div className="flex items-center gap-3 mb-2">
                   <div className="text-3xl">{testimonial.avatar}</div>
                   <div>
-                    <p className="font-bold text-gray-900 text-sm">{testimonial.name}</p>
-                    <p className="text-green-500 font-bold text-sm">Won {testimonial.prize}</p>
+                    <p className="font-bold text-gray-900 text-sm">
+                      {testimonial.name}
+                    </p>
+                    <p className="text-[#55b353] font-bold text-sm">
+                      Won {testimonial.prize}
+                    </p>
                   </div>
                 </div>
               </div>

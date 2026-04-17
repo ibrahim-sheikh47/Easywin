@@ -1,6 +1,7 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
+import { Facebook, FacebookIcon, InstagramIcon, XIcon } from "lucide-react";
 
 export default function Footer() {
   const containerVariants = {
@@ -41,16 +42,18 @@ export default function Footer() {
         >
           {/* Brand */}
           <motion.div variants={itemVariants}>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-green-500 flex items-center justify-center font-bold">
-                E
-              </div>
-              <span className="text-xl font-bold">
-                Easy<span className="text-green-400">win</span>
-              </span>
+            <div className="flex items-center gap-2 mb-4 bg-white rounded-lg w-[max-content] px-5">
+ <motion.a
+        href="#"
+        className="flex items-center gap-2"
+        whileHover={{ scale: 1.05 }}
+      >
+        <img src="/logo.png" alt="Easywin Logo" className="h-8 w-auto" />
+      </motion.a>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
-              Pakistan's most trusted lucky draw platform with secure transactions and instant payouts.
+              Pakistan's most trusted lucky draw platform with secure
+              transactions and instant payouts.
             </p>
           </motion.div>
 
@@ -62,7 +65,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   Home
                 </motion.a>
@@ -71,7 +74,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   How It Works
                 </motion.a>
@@ -80,7 +83,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   Draws
                 </motion.a>
@@ -89,7 +92,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   Support
                 </motion.a>
@@ -105,7 +108,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   Privacy Policy
                 </motion.a>
@@ -114,7 +117,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   Terms of Service
                 </motion.a>
@@ -123,7 +126,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   FAQ
                 </motion.a>
@@ -132,7 +135,7 @@ export default function Footer() {
                 <motion.a
                   href="#"
                   whileHover={{ x: 5 }}
-                  className="hover:text-green-400 transition-colors"
+                  className="hover:text-[#55b353] transition-colors"
                 >
                   Contact
                 </motion.a>
@@ -146,7 +149,7 @@ export default function Footer() {
             <div className="space-y-2">
               <motion.button
                 whileHover={{ scale: 1.05 }}
-                className="w-full px-4 py-2 bg-green-500 text-white font-semibold rounded-lg hover:bg-green-600 transition-colors text-sm"
+                className="w-full px-4 py-2 bg-[#55b353] text-white font-semibold rounded-lg hover:bg-[#55b353] transition-colors text-sm"
               >
                 iOS App
               </motion.button>
@@ -177,28 +180,28 @@ export default function Footer() {
           viewport={{ once: true }}
           className="flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm"
         >
-          <p>&copy; 2024 Easywin. All rights reserved.</p>
+          <p>&copy; 2026 Easywin. All rights reserved.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
             <motion.a
               href="#"
               whileHover={{ scale: 1.2 }}
-              className="hover:text-green-400 transition-colors"
+              className="hover:text-[#55b353] transition-colors"
             >
-              Facebook
+              <FacebookIcon/>
             </motion.a>
             <motion.a
               href="#"
               whileHover={{ scale: 1.2 }}
-              className="hover:text-green-400 transition-colors"
+              className="hover:text-[#55b353] transition-colors"
             >
-              Twitter
+              <XIcon/>
             </motion.a>
             <motion.a
               href="#"
               whileHover={{ scale: 1.2 }}
-              className="hover:text-green-400 transition-colors"
+              className="hover:text-[#55b353] transition-colors"
             >
-              Instagram
+              <InstagramIcon/>
             </motion.a>
           </div>
         </motion.div>
