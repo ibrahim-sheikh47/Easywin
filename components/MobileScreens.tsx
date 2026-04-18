@@ -9,7 +9,7 @@ const MobileScreens = () => {
       description: "Quick access to all draws and prizes",
       content: (
         <>
-          <img src="/home.png" alt="Home Screen" />
+          <img src="/Home.png" alt="Home Screen" />
         </>
       ),
     },
@@ -18,7 +18,7 @@ const MobileScreens = () => {
       description: "Choose from multiple draws",
       content: (
         <>
-          <img className="object-contain" src="/Wallet.png" alt="Home Screen" />
+          <img className="object-contain" src="/Wallet.png" alt="Wallet Screen" />
         </>
       ),
     },
@@ -27,7 +27,7 @@ const MobileScreens = () => {
       description: "Track your wins and prizes",
       content: (
         <>
-          <img className="object-cover" src="/Winner.png" alt="Home Screen" />
+          <img className="object-cover" src="/Winner.png" alt="Winner Screen" />
         </>
       ),
     },

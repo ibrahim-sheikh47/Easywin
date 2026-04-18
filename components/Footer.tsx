@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Facebook, FacebookIcon, InstagramIcon, XIcon } from "lucide-react";
+import { FacebookIcon, InstagramIcon, XIcon } from "lucide-react";
 
 export default function Footer() {
   const containerVariants = {
@@ -24,6 +24,22 @@ export default function Footer() {
     },
   };
 
+  const scrollToSection = (sectionId) => {
+    const section = document.getElementById(sectionId);
+    if (section) {
+      const navbarHeight = 80;
+      const sectionPosition = section.offsetTop - navbarHeight;
+      window.scrollTo({
+        top: sectionPosition,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <motion.footer
       initial={{ opacity: 0 }}
@@ -31,6 +47,7 @@ export default function Footer() {
       transition={{ duration: 0.8 }}
       viewport={{ once: true }}
       className="relative bg-gray-900 text-white"
+      id="footer"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-14 py-16">
         <motion.div
@@ -43,13 +60,13 @@ export default function Footer() {
           {/* Brand */}
           <motion.div variants={itemVariants}>
             <div className="flex items-center gap-2 mb-4 bg-white rounded-lg w-[max-content] px-5">
- <motion.a
-        href="#"
-        className="flex items-center gap-2"
-        whileHover={{ scale: 1.05 }}
-      >
-        <img src="/logo.png" alt="Easywin Logo" className="h-8 w-auto" />
-      </motion.a>
+              <motion.a
+                onClick={scrollToTop}
+                className="flex items-center gap-2 cursor-pointer"
+                whileHover={{ scale: 1.05 }}
+              >
+                <img src="/logo.png" alt="Easywin Logo" className="h-8 w-auto" />
+              </motion.a>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
               Pakistan's most trusted lucky draw platform with secure
@@ -62,40 +79,40 @@ export default function Footer() {
             <h4 className="font-bold mb-4">Quick Links</h4>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={scrollToTop}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   Home
-                </motion.a>
+                </motion.button>
               </li>
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={() => scrollToSection("how-it-works")}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   How It Works
-                </motion.a>
+                </motion.button>
               </li>
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={() => scrollToSection("draws")}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   Draws
-                </motion.a>
+                </motion.button>
               </li>
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={() => scrollToSection("contact")}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   Support
-                </motion.a>
+                </motion.button>
               </li>
             </ul>
           </motion.div>
@@ -105,57 +122,59 @@ export default function Footer() {
             <h4 className="font-bold mb-4">Legal</h4>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={() => scrollToSection("privacy")}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   Privacy Policy
-                </motion.a>
+                </motion.button>
               </li>
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={() => scrollToSection("terms")}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   Terms of Service
-                </motion.a>
+                </motion.button>
               </li>
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={() => scrollToSection("faq")}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   FAQ
-                </motion.a>
+                </motion.button>
               </li>
               <li>
-                <motion.a
-                  href="#"
+                <motion.button
+                  onClick={() => scrollToSection("contact")}
                   whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors"
+                  className="hover:text-[#55b353] transition-colors cursor-pointer"
                 >
                   Contact
-                </motion.a>
+                </motion.button>
               </li>
             </ul>
           </motion.div>
 
           {/* Download */}
-          <motion.div variants={itemVariants}>
+          <motion.div variants={itemVariants} id="download">
             <h4 className="font-bold mb-4">Download</h4>
             <div className="space-y-2">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 className="w-full px-4 py-2 bg-[#55b353] text-white font-semibold rounded-lg hover:bg-[#55b353] transition-colors text-sm"
+                onClick={() => window.open('#', '_blank')}
               >
                 iOS App
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 className="w-full px-4 py-2 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-600 transition-colors text-sm"
+                onClick={() => window.open('#', '_blank')}
               >
                 Android App
               </motion.button>
@@ -183,25 +202,31 @@ export default function Footer() {
           <p>&copy; 2026 Easywin. All rights reserved.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
             <motion.a
-              href="#"
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="hover:text-[#55b353] transition-colors"
             >
-              <FacebookIcon/>
+              <FacebookIcon size={20} />
             </motion.a>
             <motion.a
-              href="#"
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="hover:text-[#55b353] transition-colors"
             >
-              <XIcon/>
+              <XIcon size={20} />
             </motion.a>
             <motion.a
-              href="#"
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
               whileHover={{ scale: 1.2 }}
               className="hover:text-[#55b353] transition-colors"
             >
-              <InstagramIcon/>
+              <InstagramIcon size={20} />
             </motion.a>
           </div>
         </motion.div>

@@ -91,7 +91,7 @@ export default function AboutUs() {
             <img
               src="/prizes2.png"
               alt="Easywin Prizes"
-              className="w-full h-auto object-cover min-h-[300px]"
+              className="w-full h-auto object-cover md:min-h-[300px]"
             />
             {/* Gradient Overlay for depth */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -101,7 +101,7 @@ export default function AboutUs() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity }}
-            className="absolute -top-6 left-4 md:left-12 bg-white/90 backdrop-blur-md rounded-2xl px-6 py-4 shadow-2xl border border-green-100 z-10"
+            className="md:block hidden absolute md:-top-6 left-4 md:left-12 bg-white/90 backdrop-blur-md rounded-2xl px-6 py-4 shadow-2xl border border-green-100 z-10"
           >
             <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Active Users</p>
             <p className="text-3xl font-black text-[#55b353]">50,000+</p>
@@ -110,7 +110,7 @@ export default function AboutUs() {
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 5, repeat: Infinity, delay: 0.5 }}
-            className="absolute -bottom-6 right-4 md:right-12 bg-white/90 backdrop-blur-md rounded-2xl px-6 py-4 shadow-2xl border border-green-100 z-10"
+            className="md:block hidden absolute -bottom-6 right-4 md:right-12 bg-white/90 backdrop-blur-md rounded-2xl px-6 py-4 shadow-2xl border border-green-100 z-10"
           >
             <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">Prizes Distributed</p>
             <p className="text-3xl font-black text-[#55b353]">₨10M+</p>
