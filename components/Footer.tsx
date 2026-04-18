@@ -1,7 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FacebookIcon, InstagramIcon, XIcon } from "lucide-react";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  XIcon,
+  MailIcon,
+  MapPinIcon,
+  UserIcon,
+} from "lucide-react";
 
 export default function Footer() {
   const containerVariants = {
@@ -31,7 +38,7 @@ export default function Footer() {
       const sectionPosition = section.offsetTop - navbarHeight;
       window.scrollTo({
         top: sectionPosition,
-        behavior: "smooth"
+        behavior: "smooth",
       });
     }
   };
@@ -65,13 +72,38 @@ export default function Footer() {
                 className="flex items-center gap-2 cursor-pointer"
                 whileHover={{ scale: 1.05 }}
               >
-                <img src="/logo.png" alt="Easywin Logo" className="h-8 w-auto" />
+                <img
+                  src="/logo.png"
+                  alt="Easywin Logo"
+                  className="h-8 w-auto"
+                />
               </motion.a>
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
+            <p className="text-gray-400 text-sm leading-relaxed mb-4">
               Pakistan's most trusted lucky draw platform with secure
               transactions and instant payouts.
             </p>
+
+            {/* CEO & Contact Info */}
+            <div className="space-y-2 text-gray-400 text-sm">
+              <div className="flex items-center gap-2">
+                <UserIcon size={14} className="text-[#55b353]" />
+                <span className="text-gray-300">CEO: Rizwan Riaz</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MapPinIcon size={14} className="text-[#55b353]" />
+                <span className="text-gray-300">Lahore, Pakistan</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <MailIcon size={14} className="text-[#55b353]" />
+                <a
+                  href="mailto:rizwanmr335@gmail.com"
+                  className="text-gray-300 hover:text-[#55b353] transition-colors"
+                >
+                  rizwanmr335@gmail.com
+                </a>
+              </div>
+            </div>
           </motion.div>
 
           {/* Quick Links */}
@@ -167,14 +199,14 @@ export default function Footer() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 className="w-full px-4 py-2 bg-[#55b353] text-white font-semibold rounded-lg hover:bg-[#55b353] transition-colors text-sm"
-                onClick={() => window.open('#', '_blank')}
+                onClick={() => window.open("#", "_blank")}
               >
                 iOS App
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 className="w-full px-4 py-2 bg-gray-700 text-white font-semibold rounded-lg hover:bg-gray-600 transition-colors text-sm"
-                onClick={() => window.open('#', '_blank')}
+                onClick={() => window.open("#", "_blank")}
               >
                 Android App
               </motion.button>
