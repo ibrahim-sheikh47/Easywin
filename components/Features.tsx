@@ -11,9 +11,9 @@ const features = [
   },
   {
     icon: "💸",
-    title: "Only ₨20 to Enter",
+    title: "Only 20Rs to Enter",
     description:
-      "The lowest barrier to win big. Buy 1,000 points for just ₨20 and enter high-value daily draws instantly.",
+      <>"The lowest barrier to win big. Buy 1,000 points for just <span className="font-bold text-black">20Rs</span> and enter high-value daily draws instantly."</>,
   },
   {
     icon: "💰",

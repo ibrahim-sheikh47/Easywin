@@ -83,27 +83,6 @@ export default function Footer() {
               Pakistan's most trusted lucky draw platform with secure
               transactions and instant payouts.
             </p>
-
-            {/* CEO & Contact Info */}
-            <div className="space-y-2 text-gray-400 text-sm">
-              <div className="flex items-center gap-2">
-                <UserIcon size={14} className="text-[#55b353]" />
-                <span className="text-gray-300">CEO: Rizwan Riaz</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPinIcon size={14} className="text-[#55b353]" />
-                <span className="text-gray-300">Lahore, Pakistan</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MailIcon size={14} className="text-[#55b353]" />
-                <a
-                  href="mailto:rizwanmr335@gmail.com"
-                  className="text-gray-300 hover:text-[#55b353] transition-colors"
-                >
-                  rizwanmr335@gmail.com
-                </a>
-              </div>
-            </div>
           </motion.div>
 
           {/* Quick Links */}
@@ -214,13 +193,37 @@ export default function Footer() {
           </motion.div>
         </motion.div>
 
+        {/* CEO & Contact Info */}
+        <div className="space-y-2 text-gray-400 text-sm">
+          <div className="flex items-center gap-2">
+            <UserIcon size={14} className="text-[#55b353]" />
+            <span className="text-gray-300">CEO: Rizwan Riaz</span>
+          </div>
+          <div className="flex items-center gap-2 whitespace-nowrap">
+            <MapPinIcon size={14} className="text-[#55b353]" />
+            <span className="text-gray-300">
+              Street No 5, Near MN Online, Sharif Park, Mehmood Booti, Lahore,
+              Pakistan
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MailIcon size={14} className="text-[#55b353]" />
+            <a
+              href="mailto:razijaan4@gmail.com"
+              className="text-gray-300 hover:text-[#55b353] transition-colors"
+            >
+              razijaan4@gmail.com
+            </a>
+          </div>
+        </div>
+
         {/* Divider */}
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="h-px bg-gray-700 mb-8"
+          className="h-px bg-gray-700 my-8"
         />
 
         {/* Bottom */}

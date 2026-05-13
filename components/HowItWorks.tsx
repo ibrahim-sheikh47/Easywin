@@ -24,8 +24,8 @@ const steps = [
     icon: "🎟️",
     title: "Enter Lucky Draws",
     description:
-      "Purchase 1,000 points for only ₨20 and enter exciting daily lucky draws. Low entry, high rewards — it's that simple.",
-    highlight: "1,000 Points = ₨20",
+      <>"Purchase 1,000 points for only <span className="font-bold text-black">20Rs</span> and enter exciting daily lucky draws. Low entry, high rewards — it's that simple."</>,
+    highlight: <>1,000 Points = <span className="font-extrabold">20Rs</span></>,
   },
   {
     step: "04",
