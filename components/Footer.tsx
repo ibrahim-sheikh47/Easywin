@@ -133,13 +133,14 @@ export default function Footer() {
             <h4 className="font-bold mb-4">Legal</h4>
             <ul className="space-y-2 text-gray-400 text-sm">
               <li>
-                <motion.button
-                  onClick={() => scrollToSection("privacy")}
-                  whileHover={{ x: 5 }}
-                  className="hover:text-[#55b353] transition-colors cursor-pointer"
-                >
-                  Privacy Policy
-                </motion.button>
+                <a href="/privacy">
+                  <motion.a
+                    whileHover={{ x: 5 }}
+                    className="hover:text-[#55b353] transition-colors cursor-pointer block"
+                  >
+                    Privacy Policy
+                  </motion.a>
+                </a>
               </li>
               <li>
                 <motion.button

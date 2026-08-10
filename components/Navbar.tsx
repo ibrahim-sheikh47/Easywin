@@ -3,29 +3,33 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
+  const pathname = usePathname();
+
+  // Check if we're on the privacy page
+  const isPrivacyPage = pathname === "/privacy";
 
   const navItems = [
-
     { name: "About us", id: "about" },
     { name: "Features", id: "features" },
     { name: "How It Works", id: "how-it-works" },
-    { name: "Testimonials", id: "testimonials" }
+    { name: "Testimonials", id: "testimonials" },
   ];
 
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
     if (section) {
-      const navbarHeight = 80; // Height of navbar
+      const navbarHeight = 80;
       const sectionPosition = section.offsetTop - navbarHeight;
       window.scrollTo({
         top: sectionPosition,
-        behavior: "smooth"
+        behavior: "smooth",
       });
-      setIsOpen(false); // Close mobile menu after clicking
+      setIsOpen(false);
     }
   };
 
@@ -72,27 +76,54 @@ export default function Navbar() {
 
       <div className="flex items-center gap-8">
         <div className="hidden md:flex gap-8">
-          {navItems.map((item) => (
-            <motion.button
-              key={item.name}
-              onClick={() => scrollToSection(item.id)}
-              className="text-sm font-medium text-gray-600 hover:text-[#55b353] transition-colors cursor-pointer"
-              whileHover={{ y: -2 }}
-            >
-              {item.name}
-            </motion.button>
-          ))}
+          {/* Only show nav items if NOT on privacy page */}
+          {!isPrivacyPage && (
+            <>
+              {navItems.map((item) => (
+                <motion.button
+                  key={item.name}
+                  onClick={() => scrollToSection(item.id)}
+                  className="text-sm font-medium text-gray-600 hover:text-[#55b353] transition-colors cursor-pointer"
+                  whileHover={{ y: -2 }}
+                >
+                  {item.name}
+                </motion.button>
+              ))}
+            </>
+          )}
         </div>
 
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="hidden md:block px-6 py-2.5 bg-[#55b353] text-white font-semibold rounded-lg shadow-lg"
-          onClick={() => scrollToSection("download")}
-        >
-          Download App
-        </motion.button>
-
+        {/* Only show Download button if NOT on privacy page */}
+        {!isPrivacyPage && (
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="hidden md:block px-6 py-2.5 bg-[#55b353] text-white font-semibold rounded-lg shadow-lg hover:bg-[#4a9e48] transition-colors"
+            onClick={() => scrollToSection("download")}
+          >
+            Download App
+          </motion.button>
+        )}
+        {isPrivacyPage && (
+          <motion.div
+            className="md:flex hidden flex-col sm:flex-row gap-4"
+          >
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-6 py-2 bg-[#55b353] text-white font-bold rounded-lg hover:bg-[#55b353] transition-colors shadow-lg hover:shadow-xl cursor-pointer"
+            >
+              Download iOS
+            </motion.button>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="px-6 py-2 border-2 border-gray-300 text-gray-900 font-bold rounded-lg hover:border-[#55b353] hover:text-[#55b353] transition-colors cursor-pointer"
+            >
+              Download Android
+            </motion.button>
+          </motion.div>
+        )}
         <div className="md:hidden">
           <button
             className="p-2 text-gray-600"
@@ -113,21 +144,23 @@ export default function Navbar() {
             className="absolute top-20 left-0 right-0 bg-white border-b border-gray-200 overflow-hidden md:hidden"
           >
             <div className="flex flex-col p-6 gap-4">
-              {navItems.map((item) => (
+              <>
+                {navItems.map((item) => (
+                  <button
+                    key={item.name}
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-lg font-medium text-gray-600 hover:text-[#55b353] text-left"
+                  >
+                    {item.name}
+                  </button>
+                ))}
                 <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-lg font-medium text-gray-600 hover:text-[#55b353] text-left"
+                  onClick={() => scrollToSection("download")}
+                  className="w-full py-3 bg-[#55b353] text-white font-bold rounded-lg mt-2 hover:bg-[#4a9e48] transition-colors"
                 >
-                  {item.name}
+                  Download App
                 </button>
-              ))}
-              <button
-                onClick={() => scrollToSection("download")}
-                className="w-full py-3 bg-[#55b353] text-white font-bold rounded-lg mt-2"
-              >
-                Download App
-              </button>
+              </>
             </div>
           </motion.div>
         )}
